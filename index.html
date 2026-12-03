@@ -535,7 +535,7 @@
         </p>
 
         <div class="details-box">
-          <div class="detail-item"><span class="detail-label">Күні:</span> 04 Желтоқсан, 2026 жыл</div>
+          <div class="detail-item"><span class="detail-label">Күні:</span> 04 Қаңтар, 2027 жыл</div>
           <div class="detail-item"><span class="detail-label">Уақыты:</span> Сағат 17:00-де</div>
           <div class="detail-item"><span class="detail-label">Мекенжайы:</span> "Бәйтерек" мейрамханасы,құлжа трассасы </div>
         </div>
