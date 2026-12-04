@@ -843,7 +843,7 @@
       msgBox.innerHTML = 'Жауабыңыз жіберілуде...';
 
       try {
-        const response = await fetch('https://formsubmit.co/ajax/era.alya.bei.tom@gmail.com', {
+        const response = await fetch('https://formsubmit.co/ajax/alyaaaaa403@gmail.com', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
