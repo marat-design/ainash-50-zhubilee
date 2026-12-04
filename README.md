@@ -826,6 +826,7 @@
       }
     })();
 
+    // ===== ЖАУАП ЖІБЕРУ (alyaaaaa403@gmail.com) =====
     async function sendReply(statusText) {
       const nameInput = document.getElementById('guestName').value.trim();
       const msgBox = document.getElementById('responseMsg');
@@ -843,26 +844,23 @@
       msgBox.innerHTML = 'Жауабыңыз жіберілуде...';
 
       try {
-        const response = await fetch('https://formsubmit.co/ajax/alyaaaaa403@gmail.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            _subject: `Мерейтойға жауап: ${nameInput}`,
-            Қонақтың_аты_жөні: nameInput,
-            Жауабы: statusText
-          })
+        const body = new URLSearchParams({
+          _subject: 'Мерейтойға жауап: ' + nameInput,
+          _captcha: 'false',
+          _template: 'table',
+          'Қонақтың аты-жөні': nameInput,
+          'Жауабы': statusText
         });
 
-        if (response.ok) {
-          msgBox.innerHTML = `Рақмет, <strong>${nameInput}</strong>! Жауабыңыз поштаға сәтті жіберілді: <br><em>«${statusText}»</em>`;
-        } else {
-          throw new Error('Жіберу қатесі');
-        }
+        await fetch('https://formsubmit.co/alyaaaaa403@gmail.com', {
+          method: 'POST',
+          mode: 'no-cors',
+          body: body
+        });
+
+        msgBox.innerHTML = 'Рақмет, <strong>' + nameInput + '</strong>! Жауабыңыз жіберілді: <br><em>«' + statusText + '»</em>';
       } catch (error) {
-        msgBox.innerHTML = `Рақмет, <strong>${nameInput}</strong>! Жауабыңыз тіркелді: <br><em>«${statusText}»</em>`;
+        msgBox.innerHTML = 'Кешіріңіз, жауап жіберілмеді. Интернетті тексеріп, қайта көріңіз.';
       } finally {
         btnAccept.disabled = false;
         btnDecline.disabled = false;
